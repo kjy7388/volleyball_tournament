@@ -62,6 +62,12 @@ export async function monitor(context, page) {
         return route.continue();
       }
     } else if (
+      u.origin === SITE && method === "POST" &&
+      u.pathname === "/_vercel/insights/view"
+    ) {
+      // Anonymous Vercel page views are not tournament mutations.
+      return route.continue();
+    } else if (
       ["GET", "HEAD"].includes(method) &&
       [
         SITE,

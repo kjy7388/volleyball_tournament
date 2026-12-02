@@ -4,6 +4,7 @@ import { BrowserRouter } from "react-router-dom";
 import { TournamentProvider } from "./context/TournamentContext";
 import { AuthProvider } from "./context/AuthContext";
 import App from "./App";
+import PublicAnalytics from "./components/PublicAnalytics";
 import "./styles.css";
 class ErrorBoundary extends React.Component {
   state = { failed: false };
@@ -26,6 +27,7 @@ ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
     <ErrorBoundary>
       <BrowserRouter>
+        <PublicAnalytics />
         <AuthProvider>
           <TournamentProvider>
             <App />
